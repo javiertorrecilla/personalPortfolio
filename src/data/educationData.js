@@ -3,7 +3,7 @@ export const educationData = [
         institution: 'Universidad de Málaga',
         course: 'Máster en Profesorado de ESO y Bachillerato, Formación Profesional y Enseñanza de Idiomas - Especialidad en Tecnología, Informática y Procesos Industriales',
         startYear: '2025',
-        endYear: 'Actualidad'
+        endYear: '2026'
     },
     {
         institution: 'Universidad de Málaga',
@@ -23,6 +23,6 @@ export const educationData = [
         startYear: '2015',
         endYear: '2019'
     },
-    
-    
+
+
 ]
