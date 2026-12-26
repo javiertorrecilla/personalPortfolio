@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiExternalLink, FiDownload,
-  FiSend, FiCopy, FiCheck, FiX, FiFolder, FiChevronLeft, FiChevronRight, FiBookOpen, FiCpu,
+  FiSend, FiCopy, FiCheck, FiX, FiFolder, FiChevronLeft, FiChevronRight, FiBookOpen, FiCpu, FiAward,
 } from 'react-icons/fi';
 import { aboutData } from '../data/aboutData';
 import { contactsData } from '../data/contactsData';
@@ -289,6 +289,13 @@ const GROUPS = buildGroups();
 export function AchievementsApp() {
   const [folder, setFolder] = useState(null);
   const [open, setOpen] = useState(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
   const current = folder === null ? null : GROUPS[folder];
   const shown = current ? current.items : null;
 
@@ -352,12 +359,18 @@ export function AchievementsApp() {
               exit={{ scale: 0.92 }}
               transition={{ duration: 0.2 }}
             >
+              <div className="dlg-head">
+                <span className="dlg-title"><FiAward /> {open.title}</span>
+                <button className="dlg-x" onClick={() => setOpen(null)} aria-label="Cerrar"><FiX /></button>
+              </div>
               <img src={open.image} alt={open.alt} />
               <div className="lb-info">
                 <span className="meta mono">{open.category} · {open.date}</span>
-                <h3>{open.title}</h3>
                 <p>{open.description}</p>
-                <button className="btn" onClick={() => setOpen(null)}><FiX /> Cerrar</button>
+              </div>
+              <div className="dlg-foot">
+                <span className="kbd-hint"><kbd>Esc</kbd> para cerrar</span>
+                <button className="btn primary" onClick={() => setOpen(null)}><FiX /> Cerrar</button>
               </div>
             </motion.div>
           </motion.div>
@@ -409,7 +422,7 @@ export function ProjectsApp() {
             <h3>{p.name}</h3>
             <p>{p.description}</p>
             <div className="tags">{p.technology.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-            <a className="btn primary" href={p.url} target="_blank" rel="noreferrer"><FiExternalLink /> Ver código</a>
+            <a className="btn primary code-btn" href={p.url} target="_blank" rel="noreferrer"><FiGithub /> Ver código <FiExternalLink className="ext" /></a>
           </div>
         </motion.div>
       )}
