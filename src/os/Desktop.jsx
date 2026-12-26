@@ -113,16 +113,18 @@ export default function Desktop() {
         {toast && (
           <motion.div
             key="toast"
-            className="toast"
+            className="toast-anchor"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 40 }}
             transition={{ duration: 0.35 }}
           >
-            <FiCheckCircle />
-            <div>
-              <strong>Sesión iniciada</strong>
-              <small>Bienvenido/a, {headerData.name.split(' ')[0]}</small>
+            <div className="toast">
+              <FiCheckCircle />
+              <div>
+                <strong>Sesión iniciada</strong>
+                <small>Bienvenido/a, {headerData.name.split(' ')[0]}</small>
+              </div>
             </div>
           </motion.div>
         )}

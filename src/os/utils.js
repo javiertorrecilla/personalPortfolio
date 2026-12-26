@@ -9,4 +9,14 @@ export function useClock() {
   return now;
 }
 
+export function useViewport() {
+  const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight });
+  useEffect(() => {
+    const onResize = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return vp;
+}
+
 export const isMobile = () => window.matchMedia('(max-width: 720px)').matches;

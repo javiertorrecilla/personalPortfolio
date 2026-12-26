@@ -2,11 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import { headerData } from '../data/headerData';
-import { useClock } from './utils';
+import { useClock, useViewport } from './utils';
 
 export default function Login({ onLogin }) {
   const [leaving, setLeaving] = useState(false);
   const now = useClock();
+  const vp = useViewport();
 
   const submit = useCallback(() => {
     if (leaving) return;
@@ -21,8 +22,8 @@ export default function Login({ onLogin }) {
   }, [submit]);
 
   const corner = {
-    x: -(window.innerWidth / 2 - 90),
-    y: window.innerHeight / 2 - 90,
+    x: -(vp.w / 2 - 90),
+    y: vp.h / 2 - 90,
     scale: 0.26,
   };
 

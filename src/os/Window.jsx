@@ -1,12 +1,17 @@
 import { motion, useDragControls } from 'framer-motion';
 import { FiX, FiMinus, FiMaximize2, FiMinimize2 } from 'react-icons/fi';
-import { isMobile } from './utils';
+import { isMobile, useViewport } from './utils';
 
 export default function Window({
   app, win, focused, constraintsRef,
   onFocus, onClose, onMinimize, onToggleMax, children,
 }) {
   const controls = useDragControls();
+  const vp = useViewport();
+  const w = Math.min(app.width || 720, vp.w * 0.94);
+  const h = Math.min(app.height || 520, vp.h - 110);
+  const left = Math.max(8, Math.min(120 + win.offset * 34, vp.w - w - 16));
+  const top = Math.max(8, Math.min(60 + win.offset * 30, vp.h - h - 90));
   const canDrag = !win.maximized && !isMobile();
   const Icon = app.icon;
 
@@ -15,10 +20,10 @@ export default function Window({
       className={`window${focused ? ' focused' : ''}${win.maximized ? ' maximized' : ''}`}
       style={{
         zIndex: win.z,
-        left: 120 + win.offset * 34,
-        top: 60 + win.offset * 30,
-        '--w': `${app.width || 720}px`,
-        '--h': `${app.height || 520}px`,
+        left,
+        top,
+        '--w': `${w}px`,
+        '--h': `${h}px`,
         pointerEvents: win.minimized ? 'none' : 'auto',
       }}
       drag={canDrag}
