@@ -368,10 +368,7 @@ export function AchievementsApp() {
                 <span className="meta mono">{open.category} · {open.date}</span>
                 <p>{open.description}</p>
               </div>
-              <div className="dlg-foot">
-                <span className="kbd-hint"><kbd>Esc</kbd> para cerrar</span>
-                <button className="btn primary" onClick={() => setOpen(null)}><FiX /> Cerrar</button>
-              </div>
+
             </motion.div>
           </motion.div>
         )}
@@ -422,7 +419,7 @@ export function ProjectsApp() {
             <h3>{p.name}</h3>
             <p>{p.description}</p>
             <div className="tags">{p.technology.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-            <a className="btn primary code-btn" href={p.url} target="_blank" rel="noreferrer"><FiGithub /> Ver código <FiExternalLink className="ext" /></a>
+            <a className="cmd-btn" href={p.url} target="_blank" rel="noreferrer"><FiGithub /> Ver código <FiExternalLink className="ext" /></a>
           </div>
         </motion.div>
       )}
