@@ -3,9 +3,9 @@ import veredictAI from "../assets/png/veredictAI.png";
 import handtix from "../assets/png/handtix.png";
 
 export const projectsData = [
-    {
+  {
     name: "Portfolio Personal",
-    enProceso: true,
+    enProceso: false,
     description: "Portafolio personal desarrollado con React y JavaScript, mostrando proyectos, habilidades y currículum.",
     category: "Frontend",
     technology: ["React", "JavaScript"],
