@@ -450,7 +450,7 @@ export function ResumeApp() {
   const [lang, setLang] = useState('es');
   const hasEn = Boolean(headerData.resumePdfEn);
   const file = lang === 'en' && hasEn ? headerData.resumePdfEn : headerData.resumePdf;
-  const name = lang === 'en' && hasEn ? 'CV_JavierTorrecillaReyes_EN.pdf' : 'CV_JavierTorrecillaReyes.pdf';
+  const name = lang === 'en' && hasEn ? 'CV_EN_JavierTorrecillaReyes.pdf' : 'CV_ES_JavierTorrecillaReyes.pdf';
 
   const pick = (l) => {
     setLang(l);
