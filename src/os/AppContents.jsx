@@ -425,7 +425,7 @@ export function ProjectsApp() {
 
       {p && (
         <motion.div key={p.name} className="ex-preview" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
-          <img src={p.image} alt={p.name} />
+          {p.image ? <img src={p.image} alt={p.name} /> : <div className="ex-placeholder"><FiFolder /><span>Sin imagen</span></div>}
           <div className="ex-info">
             <div className="ex-meta">
               <span className="meta mono">{p.category}</span>

@@ -5,7 +5,7 @@ import Window from './Window';
 import Taskbar from './Taskbar';
 import { headerData } from '../data/headerData';
 import { FiCheckCircle } from 'react-icons/fi';
-import { isMobile, useClock } from './utils';
+import { isTouchLike, useClock } from './utils';
 
 const WALLPAPERS = [
   'radial-gradient(120% 90% at 10% 0%, #1e3a8a 0%, #0b1020 55%, #05070d 100%)',
@@ -179,7 +179,7 @@ function DesktopIcon({ app, selected, onSelect, onOpen }) {
   return (
     <button
       className={`desktop-icon${selected ? ' selected' : ''}`}
-      onClick={(e) => { e.stopPropagation(); if (isMobile()) onOpen(); else onSelect(); }}
+      onClick={(e) => { e.stopPropagation(); if (isTouchLike()) onOpen(); else onSelect(); }}
       onDoubleClick={(e) => { e.stopPropagation(); onOpen(); }}
     >
       <span className="di-tile" style={{ background: `linear-gradient(145deg, ${app.color}, ${app.color}cc)` }}>
