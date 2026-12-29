@@ -1,5 +1,6 @@
 import portfolio from "../assets/png/portfolio.png";
 import veredictAI from "../assets/png/veredictAI.png";
+import handtix from "../assets/png/handtix.png";
 
 export const projectsData = [
     {
@@ -19,5 +20,14 @@ export const projectsData = [
     technology: ["Python"],
     url: "https://github.com/javiertorrecilla/VeredictAI",
     image: veredictAI,
+  },
+  {
+    name: "Handtix",
+    enProceso: true,
+    description: "Plataforma de análisis estadístico en tiempo real para balonmano: seguimiento de partidos, métricas de rendimiento y valoración cuantitativa de jugadores.",
+    category: "Full Stack",
+    technology: ["Python", "FastAPI", "React", "MongoDB"],
+    url: "https://github.com/javiertorrecilla/handStats",
+    image: handtix,
   },
 ]
