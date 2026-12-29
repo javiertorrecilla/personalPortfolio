@@ -88,7 +88,7 @@ export function AboutApp() {
           {typed}
           {!done && <span className="caret" />}
         </p>
-        {done && (
+        {done && aboutData.description2 && (
           <motion.p className="body" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             {aboutData.description2}
           </motion.p>
@@ -462,13 +462,16 @@ export function ResumeApp() {
       <div className="pdf-bar">
         <div className="pdf-left">
           <span className="mono pdf-name">{name}</span>
-          {hasEn && (
-            <div className="lang-switch" role="group" aria-label="Idioma del currículum">
-              <FiGlobe />
-              <button className={lang === 'es' ? 'on' : ''} onClick={() => pick('es')}>ES</button>
-              <button className={lang === 'en' ? 'on' : ''} onClick={() => pick('en')}>EN</button>
-            </div>
-          )}
+          <div className="lang-switch" role="group" aria-label="Idioma del currículum">
+            <FiGlobe />
+            <button className={lang === 'es' ? 'on' : ''} onClick={() => pick('es')}>ES</button>
+            <button
+              className={lang === 'en' ? 'on' : ''}
+              onClick={() => hasEn && pick('en')}
+              disabled={!hasEn}
+              title={hasEn ? 'Ver en inglés' : 'Versión en inglés no disponible'}
+            >EN</button>
+          </div>
         </div>
         <div className="pdf-actions">
           <a className="btn" href={file} target="_blank" rel="noreferrer"><FiExternalLink /> Abrir</a>
@@ -556,7 +559,7 @@ function runCommand(raw, openApp) {
   if (cmd === 'help') return out(...HELP);
   if (cmd === 'whoami') return out(headerData.name, headerData.title);
   if (cmd === 'ls') return out('Sobre mí/  Habilidades/  Experiencia/  Formación/  Logros/  Proyectos/  Currículum.pdf  Contacto/');
-  if (cmd === 'cat sobre-mi') return out(aboutData.description1, '', aboutData.description2);
+  if (cmd === 'cat sobre-mi') return out(aboutData.description1, ...(aboutData.description2 ? ['', aboutData.description2] : []));
   if (cmd === 'skills') return out(skillsData.map((s) => s.name).join(', '));
   if (cmd === 'contacto') {
     return out(`Email:     ${contactsData.email}`, `Teléfono:  ${contactsData.phone}`, `Ubicación: ${contactsData.address}`);

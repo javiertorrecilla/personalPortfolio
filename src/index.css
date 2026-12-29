@@ -569,3 +569,8 @@ blockquote { margin: 26px 0 0; padding: 14px 18px; border-left: 3px solid var(--
   .sys-body p { font-size: 13.5px; }
   .pdf-left { width: 100%; justify-content: space-between; }
 }
+.lang-switch button:disabled { opacity: 0.4; cursor: not-allowed; }
+.lang-switch button:disabled:hover { color: var(--muted); }
+.lang-switch { padding: 3px; gap: 3px; }
+.lang-switch > svg { margin: 0 4px 0 6px; }
+.lang-switch button { min-width: 34px; text-align: center; font-weight: 600; letter-spacing: 0.04em; }
