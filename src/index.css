@@ -695,3 +695,64 @@ blockquote { margin: 26px 0 0; padding: 14px 18px; border-left: 3px solid var(--
   .desktop-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .widget-clock { display: none; }
 }
+
+/* ================= v13: Proyectos en tablet, móvil y horizontal ================= */
+
+/* Tablet (vertical y horizontal): mismo diseño que PC */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .explorer { display: grid; grid-template-columns: 172px 220px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .explorer > .ex-side { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 3px; padding: 16px 10px; border-right: 1px solid var(--line); border-bottom: 0; overflow-y: auto; overflow-x: hidden; }
+  .explorer > .ex-side > small { display: block; }
+  .explorer > .ex-cat { border: 0; border-radius: 8px; background: none; padding: 8px 10px; font-size: 13px; white-space: normal; }
+  .explorer > .ex-cat.active { background: rgba(122, 162, 255, 0.18); }
+  .explorer > .ex-list { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px; border-right: 1px solid var(--line); border-bottom: 0; overflow-y: auto; overflow-x: hidden; }
+  .explorer > .ex-list > .ex-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .explorer > .ex-preview { display: flex; flex-direction: column; flex: 0 0 auto; overflow-y: auto; overflow-x: hidden; min-height: 0; }
+  .explorer > .ex-preview > img, .explorer > .ex-preview > .ex-placeholder { height: 210px; }
+  .explorer > .ex-preview > .ex-info { padding: 18px 20px 24px; }
+}
+
+/* Móvil vertical: categorías en píldoras que se ajustan, lista y ficha en columna */
+@media (max-width: 720px) and (orientation: portrait) {
+  .explorer { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+  .explorer > .ex-side { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .explorer > .ex-side > small { display: block; width: 100%; padding: 0 2px 2px; }
+  .explorer > .ex-cat { border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); padding: 6px 11px; font-size: 12px; white-space: nowrap; }
+  .explorer > .ex-cat.active { background: rgba(122, 162, 255, 0.22); border-color: rgba(122, 162, 255, 0.55); }
+  .explorer > .ex-list { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .explorer > .ex-list > .ex-row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; padding: 9px 8px; }
+  .explorer > .ex-preview { display: block; flex: 0 0 auto; overflow: visible; }
+  .explorer > .ex-preview > img, .explorer > .ex-preview > .ex-placeholder { height: 170px; }
+  .explorer > .ex-preview > .ex-info { padding: 16px; }
+  .explorer > .ex-preview > .ex-info h3 { font-size: 17px; }
+  .explorer > .ex-preview > .ex-info p { font-size: 13px; }
+}
+
+/* Móvil horizontal y pantallas bajas: tres columnas compactas con scroll propio */
+@media (max-height: 520px) and (orientation: landscape) {
+  .explorer { display: grid; grid-template-columns: 120px 170px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .explorer > .ex-side { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 3px; padding: 10px 6px; border-right: 1px solid var(--line); border-bottom: 0; overflow-y: auto; overflow-x: hidden; }
+  .explorer > .ex-side > small { display: none; }
+  .explorer > .ex-cat { border: 0; border-radius: 7px; background: none; padding: 6px 8px; font-size: 11.5px; white-space: normal; }
+  .explorer > .ex-cat.active { background: rgba(122, 162, 255, 0.18); }
+  .explorer > .ex-list { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 0; overflow-y: auto; overflow-x: hidden; }
+  .explorer > .ex-list > .ex-row { font-size: 12px; padding: 7px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .explorer > .ex-preview { display: flex; flex-direction: column; flex: 0 0 auto; overflow-y: auto; overflow-x: hidden; min-height: 0; }
+  .explorer > .ex-preview > img, .explorer > .ex-preview > .ex-placeholder { height: 110px; }
+  .explorer > .ex-preview > .ex-info { padding: 12px 14px; gap: 6px; }
+  .explorer > .ex-preview > .ex-info h3 { font-size: 15px; }
+  .explorer > .ex-preview > .ex-info p { font-size: 12px; line-height: 1.5; }
+  .explorer > .ex-preview > .ex-info .cmd-btn { padding: 6px 10px; font-size: 11.5px; }
+}
+
+/* Posición fija de cada panel en las rejillas de Proyectos (corrige reglas de v5) */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .explorer > .ex-side { grid-column: 1; grid-row: 1; }
+  .explorer > .ex-list { grid-column: 2; grid-row: 1; }
+  .explorer > .ex-preview { grid-column: 3; grid-row: 1; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .explorer > .ex-side { grid-column: 1; grid-row: 1; }
+  .explorer > .ex-list { grid-column: 2; grid-row: 1; }
+  .explorer > .ex-preview { grid-column: 3; grid-row: 1; }
+}
