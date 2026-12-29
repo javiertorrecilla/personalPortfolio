@@ -539,3 +539,33 @@ blockquote { margin: 26px 0 0; padding: 14px 18px; border-left: 3px solid var(--
 .cmd-btn:hover { background: rgba(74, 222, 128, 0.1); border-color: #4ade80; box-shadow: 0 0 14px rgba(74, 222, 128, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.6); }
 .cmd-btn:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
 .cmd-btn .ext { font-size: 12px; opacity: 0.7; }
+
+/* ---------- v8: presentación estilo sistema, estado de proyecto, idioma del CV ---------- */
+.sys-dlg { margin-top: 26px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; background: rgba(0, 0, 0, 0.28); overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.sys-head { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px 0 8px; background: linear-gradient(#262d3d, #1c2231); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: #d6deec; }
+.sys-ico { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; background: #3b82f6; color: #fff; font-size: 13px; }
+.sys-dots { margin-left: auto; display: flex; gap: 5px; }
+.sys-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.sys-body { padding: 16px 18px 6px; }
+.sys-body p { font-size: 14px; line-height: 1.75; color: #c6cddd; font-style: italic; }
+.sys-foot { padding: 8px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); background: rgba(0, 0, 0, 0.2); }
+
+.ex-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status.wip { color: #facc15; border-color: rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.1); }
+.status.wip i { animation: pulse-dot 1.6s ease-in-out infinite; }
+.status.done { color: var(--green); border-color: rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.08); }
+@keyframes pulse-dot { 50% { opacity: 0.25; } }
+
+.pdf-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pdf-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); }
+.lang-switch > svg { color: var(--muted); margin: 0 6px 0 6px; font-size: 13px; }
+.lang-switch button { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button.on { background: rgba(122, 162, 255, 0.25); color: #fff; }
+@media (max-width: 720px) {
+  .sys-body p { font-size: 13.5px; }
+  .pdf-left { width: 100%; justify-content: space-between; }
+}

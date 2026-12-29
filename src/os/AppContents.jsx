@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiExternalLink, FiDownload,
-  FiSend, FiCopy, FiCheck, FiX, FiFolder, FiChevronLeft, FiChevronRight, FiBookOpen, FiCpu, FiAward,
+  FiSend, FiCopy, FiCheck, FiX, FiFolder, FiChevronLeft, FiChevronRight, FiBookOpen, FiCpu, FiAward, FiInfo, FiGlobe,
 } from 'react-icons/fi';
 import { aboutData } from '../data/aboutData';
 import { contactsData } from '../data/contactsData';
@@ -93,7 +93,19 @@ export function AboutApp() {
             {aboutData.description2}
           </motion.p>
         )}
-        <blockquote>{headerData.desciption}</blockquote>
+        <div className="sys-dlg">
+          <div className="sys-head">
+            <span className="sys-ico"><FiInfo /></span>
+            <span>Nota del sistema</span>
+            <span className="sys-dots" aria-hidden="true"><i /><i /><i /></span>
+          </div>
+          <div className="sys-body">
+            <p>{headerData.desciption}</p>
+          </div>
+          <div className="sys-foot">
+            <span className="mono">origen: presentación.txt</span>
+          </div>
+        </div>
       </section>
     </div>
   );
@@ -415,7 +427,12 @@ export function ProjectsApp() {
         <motion.div key={p.name} className="ex-preview" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
           <img src={p.image} alt={p.name} />
           <div className="ex-info">
-            <span className="meta mono">{p.category}</span>
+            <div className="ex-meta">
+              <span className="meta mono">{p.category}</span>
+              <span className={`status ${p.enProceso ? 'wip' : 'done'}`}>
+                <i /> {p.enProceso ? 'En proceso' : 'Terminado'}
+              </span>
+            </div>
             <h3>{p.name}</h3>
             <p>{p.description}</p>
             <div className="tags">{p.technology.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
@@ -430,13 +447,32 @@ export function ProjectsApp() {
 /* ---------- Currículum (visor PDF) ---------- */
 export function ResumeApp() {
   const [ready, setReady] = useState(false);
+  const [lang, setLang] = useState('es');
+  const hasEn = Boolean(headerData.resumePdfEn);
+  const file = lang === 'en' && hasEn ? headerData.resumePdfEn : headerData.resumePdf;
+  const name = lang === 'en' && hasEn ? 'CV_JavierTorrecillaReyes_EN.pdf' : 'CV_JavierTorrecillaReyes.pdf';
+
+  const pick = (l) => {
+    setLang(l);
+    setReady(false);
+  };
+
   return (
     <div className="pdf-app">
       <div className="pdf-bar">
-        <span className="mono">CV_JavierTorrecillaReyes.pdf</span>
+        <div className="pdf-left">
+          <span className="mono pdf-name">{name}</span>
+          {hasEn && (
+            <div className="lang-switch" role="group" aria-label="Idioma del currículum">
+              <FiGlobe />
+              <button className={lang === 'es' ? 'on' : ''} onClick={() => pick('es')}>ES</button>
+              <button className={lang === 'en' ? 'on' : ''} onClick={() => pick('en')}>EN</button>
+            </div>
+          )}
+        </div>
         <div className="pdf-actions">
-          <a className="btn" href={headerData.resumePdf} target="_blank" rel="noreferrer"><FiExternalLink /> Abrir</a>
-          <a className="btn primary" href={headerData.resumePdf} download><FiDownload /> Descargar</a>
+          <a className="btn" href={file} target="_blank" rel="noreferrer"><FiExternalLink /> Abrir</a>
+          <a className="btn primary" href={file} download><FiDownload /> Descargar</a>
         </div>
       </div>
       <div className="pdf-stage">
@@ -446,7 +482,7 @@ export function ResumeApp() {
             <span className="mono">cargando documento…</span>
           </div>
         )}
-        <iframe title="Currículum" src={headerData.resumePdf} onLoad={() => setReady(true)} />
+        <iframe key={file} title="Currículum" src={file} onLoad={() => setReady(true)} />
       </div>
     </div>
   );
